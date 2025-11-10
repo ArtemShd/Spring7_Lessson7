@@ -1,5 +1,6 @@
 package ru.springproject.Project_Boot.controller;
 
+import org.springframework.web.bind.annotation.PathVariable;
 import ru.springproject.Project_Boot.model.User;
 import ru.springproject.Project_Boot.service.UserServise;
 
@@ -25,8 +26,8 @@ public class UserController {
         return "users";
     }
 
-    @PostMapping("/getUserById")
-    public String getUserById(@RequestParam int id, Model model) {
+    @GetMapping("/user/{id}")
+    public String getUserById(@PathVariable int id, Model model) {
         model.addAttribute("user", userServise.getUserById(id));
         return "user";
     }
